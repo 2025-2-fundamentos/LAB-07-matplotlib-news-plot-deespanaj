@@ -16,3 +16,25 @@ def pregunta_01():
     El gráfico debe salvarse al archivo `files/plots/news.png`.
 
     """
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    import os
+    
+    # Crear directorio de salida si no existe
+    os.makedirs("files/plots", exist_ok=True)
+    
+    # Leer los datos (ajusta el nombre del archivo según corresponda)
+    df = pd.read_csv("files/input/news.csv")
+    
+    # Crear la figura y el eje
+    plt.figure(figsize=(12, 6))
+    
+    
+    # Guardar la figura
+    plt.savefig("files/plots/news.png", bbox_inches='tight', dpi=300)
+    plt.close()
+
+
+if __name__ == "__main__":
+    pregunta_01()
+
